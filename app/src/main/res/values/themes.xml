@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Volyar" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/vx_black</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@color/vx_black</item>
+        <item name="colorPrimary">@color/vx_lime</item>
+        <item name="colorAccent">@color/vx_lime</item>
+    </style>
+</resources>
