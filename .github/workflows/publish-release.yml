@@ -1,0 +1,38 @@
+name: Publish release
+
+# The owner signs the APK with the private key (never stored in the repo) and commits it to release-apk/.
+# This workflow turns every new APK there into a GitHub Release. Only the built-in GITHUB_TOKEN is used.
+on:
+  push:
+    branches: [main]
+    paths: ["release-apk/*.apk"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Publish every APK that has no release yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          shopt -s nullglob
+          for apk in release-apk/VolyarX-Fitness-*-release.apk; do
+            file=$(basename "$apk")
+            version=${file#VolyarX-Fitness-}; version=${version%-release.apk}
+            tag="v$version"
+            if gh release view "$tag" > /dev/null 2>&1; then echo "$tag already published"; continue; fi
+            notes="release-apk/$version.md"
+            sum=$(sha256sum "$apk" | cut -d' ' -f1)
+            expected=$(cut -d' ' -f1 "release-apk/$version.sha256")
+            if [ "$sum" != "$expected" ]; then echo "::error::Checksum mismatch for $file"; exit 1; fi
+            pre=""; [[ "$version" == *-* ]] && pre="--prerelease"
+            gh release create "$tag" "$apk" "release-apk/$version.sha256" --target "$GITHUB_SHA" \
+              --title "VOLYAR X FITNESS $version" --notes-file "$notes" $pre
+            echo "Published $tag"
+          done
