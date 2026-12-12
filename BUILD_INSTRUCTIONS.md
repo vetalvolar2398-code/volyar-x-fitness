@@ -22,3 +22,11 @@ Without signing variables `assembleRelease` produces an unsigned APK.
 2. Tell Claude it exists; it will attach the repo and push.
 3. Settings → Secrets and variables → Actions → add `VX_KEYSTORE_BASE64` (base64 of the .jks), `VX_KEYSTORE_PASSWORD`, `VX_KEY_ALIAS`, `VX_KEY_PASSWORD`.
 4. Actions → "Android build" → Run workflow. APKs and SHA256SUMS appear as the `volyar-x-fitness-apk` artifact.
+
+## Publishing a release (GitHub Releases)
+1. Make sure the four signing secrets are set (see above) — tag builds fail without them, so an unsigned APK is never published.
+2. In `app/build.gradle.kts` increase `versionCode` by 1 and set `versionName` (e.g. `1.0.1`). Commit and push.
+3. Create a tag `v` + versionName on that commit, e.g. on github.com: Releases → Draft a new release → Choose a tag → `v1.0.1` → **Create new tag**, target `main`, then **cancel** the draft page (the workflow creates the release itself), or from a computer `git tag v1.0.1 && git push origin v1.0.1`.
+4. The workflow checks that the tag matches `versionName`, runs all tests and lint, builds the signed APK and publishes the release
+   with `VolyarX-Fitness-<version>-release.apk` and its SHA-256. Tags with a `-` (e.g. `v1.0.0-rc1`) are marked as pre-release.
+5. Users update by downloading the new APK from the Releases page and installing it over the old one.
