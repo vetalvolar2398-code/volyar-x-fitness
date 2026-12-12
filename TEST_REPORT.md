@@ -1,4 +1,4 @@
-# Test report — 1.0.0-rc1 (commit aac1b01)
+# Test report — 1.0.0-rc1 (commit 89a6bd4)
 
 Command: `./gradlew test :app:lintDebug :app:assembleDebug :app:assembleRelease` — **PASS**
 
