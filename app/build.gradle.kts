@@ -29,7 +29,7 @@ android {
         minSdk = 26
         targetSdk = 36
         versionCode = 1
-        versionName = "1.0.0"
+        versionName = "1.0.0-rc1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables { useSupportLibrary = true }
     }
@@ -83,6 +83,8 @@ android {
         warningsAsErrors = false
         disable += setOf("GradleDependency", "NewerVersionAvailable", "AndroidGradlePluginVersion", "OldTargetApi")
     }
+    // Language is switched in-app (AppCompat per-app locales), so keep all languages in every bundle split.
+    bundle { language { enableSplit = false } }
     packaging {
         resources.excludes += setOf("/META-INF/{AL2.0,LGPL2.1}", "/META-INF/LICENSE*")
     }
@@ -121,4 +123,10 @@ dependencies {
     testImplementation(libs.compose.ui.test.junit4)
     testImplementation(libs.roborazzi)
     testImplementation(libs.roborazzi.compose)
+}
+
+// Unit tests run once, on the debug variant (Compose UI tests need the debug-only test activity manifest).
+// The release variant is covered by lint + R8 build; this only removes a duplicate test run.
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) { it.hostTests.forEach { t -> t.value.enable = false } }
 }

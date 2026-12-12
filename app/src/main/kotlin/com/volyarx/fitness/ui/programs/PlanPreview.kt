@@ -75,7 +75,7 @@ fun PlanPreview(plan: WorkoutPlan, lib: ExerciseLibrary, onExercise: (String) ->
                 VxCard(Modifier.fillMaxWidth(), onClick = { onExercise(id) }) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Box(Modifier.size(56.dp).clip(RoundedCornerShape(12.dp))) {
-                            TrainerView(Motions.forAsset(e?.animationAsset), Modifier.size(56.dp), playing = false, fixedPhase = 0.35f, kbKg = item.weightKg ?: 16)
+                            TrainerView(Motions.forAsset(e?.animationAsset), Modifier.size(56.dp), playing = false, fixedPhase = 0.35f, kbKg = item.weightKg ?: 16, distance = 2.6f)
                         }
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {

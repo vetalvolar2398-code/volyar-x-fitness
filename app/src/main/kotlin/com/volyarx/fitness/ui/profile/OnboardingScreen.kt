@@ -37,7 +37,9 @@ import com.volyarx.fitness.ui.components.VxCard
 import com.volyarx.fitness.ui.theme.VX
 import com.volyarx.fitness.ui.trainer.Motions
 import com.volyarx.fitness.ui.trainer.TrainerView
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @Composable
 fun OnboardingScreen(c: AppContainer, onDone: () -> Unit) {
@@ -67,7 +69,7 @@ fun OnboardingScreen(c: AppContainer, onDone: () -> Unit) {
             scope.launch {
                 c.settings.saveProfile(profile)
                 c.settings.updateSettings { it.copy(onboardingDone = true, disclaimerAccepted = true) }
-                onDone()
+                withContext(Dispatchers.Main) { onDone() }
             }
         }, enabled = accepted, modifier = Modifier.fillMaxWidth().height(56.dp), colors = ButtonDefaults.buttonColors(containerColor = VX.Lime, contentColor = VX.Black)) {
             Text(stringResource(R.string.get_started))

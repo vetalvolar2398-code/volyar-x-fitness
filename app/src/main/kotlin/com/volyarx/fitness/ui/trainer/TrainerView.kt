@@ -38,6 +38,9 @@ import kotlin.math.atan2
 import kotlin.math.sin
 import kotlin.math.sqrt
 
+/** Set to false (e.g. in screenshot tests) to render the trainer as a still frame. */
+val LocalTrainerAnimation = androidx.compose.runtime.staticCompositionLocalOf { true }
+
 /** Caches mirrored variants so left-side sets don't allocate a new motion every frame. */
 object Motions {
     private val mirrored = HashMap<String, Motion>()
@@ -64,8 +67,12 @@ fun TrainerView(
     rotatable: Boolean = false,
     background: Boolean = true,
     fixedPhase: Float? = null,
+    /** Camera distance in metres; smaller values zoom in (thumbnails). */
+    distance: Float = 4.0f,
 ) {
     if (motion == null) { Box(modifier); return }
+    val animationsOn = LocalTrainerAnimation.current
+    @Suppress("NAME_SHADOWING") val fixedPhase = fixedPhase ?: if (animationsOn) null else 0.3f
     var phase by remember(motion.id) { mutableFloatStateOf(fixedPhase ?: 0f) }
     var time by remember { mutableLongStateOf(0L) }
     var yawOffset by remember { mutableFloatStateOf(0f) }
@@ -92,7 +99,7 @@ fun TrainerView(
     } else Modifier
     Canvas(modifier.then(gestures)) {
         if (background) drawRect(Brush.verticalGradient(listOf(VX.Surface, VX.Black)))
-        val cam = Camera(yaw = motion.camera.yaw + yawOffset, pitch = (motion.camera.pitch + pitchOffset).coerceIn(-5f, 50f))
+        val cam = Camera(distance = distance, yaw = motion.camera.yaw + yawOffset, pitch = (motion.camera.pitch + pitchOffset).coerceIn(-5f, 50f))
         // Fit the 1.8 m figure into the shortest side; SceneBuilder works in a square-ish viewport.
         val prims = SceneBuilder.build(frame, cam, size.width, size.height, highlighted, pulse)
         for (p in prims) drawPrim(p)

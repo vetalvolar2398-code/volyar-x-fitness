@@ -80,6 +80,10 @@ import com.volyarx.fitness.ui.theme.VX
 import com.volyarx.fitness.ui.trainer.Motions
 import com.volyarx.fitness.ui.trainer.TrainerView
 
+/** Elapsed time, floored, always m:ss. */
+fun formatElapsed(ms: Long): String { val t = (ms / 1000).toInt(); return "%d:%02d".format(t / 60, t % 60) }
+
+/** Countdown, rounded up so "1" is shown during the last second. */
 fun formatClock(ms: Long): String {
     val total = ((ms + 999) / 1000).toInt()
     return if (total >= 60) "%d:%02d".format(total / 60, total % 60) else total.toString()
@@ -189,14 +193,14 @@ fun LiveWorkoutScreen(c: AppContainer, settings: AppSettings, onExit: () -> Unit
         val fraction = seg?.durationMs?.let { if (it > 0) (remaining ?: 0).toFloat() / it else 0f } ?: 1f
         Ring(fraction, Modifier.size(176.dp).semantics { contentDescription = "timer" }, stroke = 12.dp, color = color) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(if (remaining != null) formatClock(remaining) else formatClock(s.elapsedInSegmentMs), style = TimerStyle, color = if (paused) VX.TextSecondary else VX.Text)
+                Text(if (remaining != null) formatClock(remaining) else formatElapsed(s.elapsedInSegmentMs), style = TimerStyle, color = if (paused) VX.TextSecondary else VX.Text)
                 if (remaining == null) Text(stringResource(R.string.elapsed), color = VX.TextSecondary, fontSize = 12.sp)
             }
         }
         Spacer(Modifier.height(8.dp))
         if (seg != null && seg.totalItems > 0) Text(stringResource(R.string.progress_line, seg.itemIndex + 1, seg.totalItems, seg.round, seg.totalRounds),
             color = VX.TextSecondary, fontSize = 13.sp)
-        if (!resting) s.nextWorkSegment?.exerciseId?.let { nid ->
+        if (!resting) s.nextWorkSegment?.exerciseId?.takeIf { it != exId }?.let { nid ->
             Text(stringResource(R.string.next_exercise, c.library[nid]?.name(lang) ?: nid), color = VX.TextSecondary, fontSize = 13.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
         Spacer(Modifier.height(12.dp))
@@ -229,7 +233,7 @@ fun LiveWorkoutScreen(c: AppContainer, settings: AppSettings, onExit: () -> Unit
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { confirmStop = true }) { Icon(Icons.Filled.Close, stringResource(R.string.stop)) }
             Text(session.title, Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis, fontWeight = FontWeight.Bold)
-            Text(formatClock(s.activeElapsedMs), color = VX.TextSecondary, modifier = Modifier.padding(end = 12.dp))
+            Text(formatElapsed(s.activeElapsedMs), color = VX.TextSecondary, modifier = Modifier.padding(end = 12.dp))
         }
         LinearProgressIndicator(progress = { s.progress }, Modifier.fillMaxWidth().height(4.dp), color = VX.Lime, trackColor = VX.Surface, drawStopIndicator = {})
         BoxWithConstraints(Modifier.fillMaxSize()) {

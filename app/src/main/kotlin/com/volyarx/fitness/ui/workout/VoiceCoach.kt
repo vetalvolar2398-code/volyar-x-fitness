@@ -98,9 +98,9 @@ class VoiceCoach(private val app: Context, private val library: ExerciseLibrary,
     private val focusListener = AudioManager.OnAudioFocusChangeListener { change ->
         if (change == AudioManager.AUDIOFOCUS_LOSS || change == AudioManager.AUDIOFOCUS_LOSS_TRANSIENT) onFocusLost()
     }
-    private val focusRequest: AudioFocusRequest? = if (Build.VERSION.SDK_INT >= 26)
+    private val focusRequest: AudioFocusRequest? =
         AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT_MAY_DUCK).setAudioAttributes(attrs)
-            .setOnAudioFocusChangeListener(focusListener).build() else null
+            .setOnAudioFocusChangeListener(focusListener).build()
 
     fun configure(s: AppSettings) {
         val langChanged = s.language != lang || tts == null

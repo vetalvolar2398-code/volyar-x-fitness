@@ -127,7 +127,7 @@ fun ExerciseRow(e: Exercise, favorite: Boolean, onClick: () -> Unit, onFavorite:
         Row(verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
                 val m = Motions.forAsset(e.animationAsset)
-                if (m != null && e.animationStatus == AnimationStatus.READY) TrainerView(m, Modifier.size(72.dp), highlighted = emptySet())
+                if (m != null && e.animationStatus == AnimationStatus.READY) TrainerView(m, Modifier.size(72.dp), highlighted = emptySet(), distance = 2.6f)
                 else {
                     Box(Modifier.size(72.dp).clip(RoundedCornerShape(14.dp)), contentAlignment = Alignment.Center) {
                         Icon(Icons.Filled.HourglassEmpty, null, tint = VX.TextSecondary)

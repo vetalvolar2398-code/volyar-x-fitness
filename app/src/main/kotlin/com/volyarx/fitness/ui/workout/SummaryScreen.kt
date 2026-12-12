@@ -40,7 +40,9 @@ import com.volyarx.fitness.ui.components.VxCard
 import com.volyarx.fitness.ui.programs.Stepper
 import com.volyarx.fitness.ui.theme.LocalAppLanguage
 import com.volyarx.fitness.ui.theme.VX
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -58,7 +60,7 @@ fun SummaryScreen(c: AppContainer, onDone: () -> Unit) {
                 color = if (session.completed) VX.Lime else VX.Warning)
             Text(session.title, color = VX.TextSecondary)
             Row(Modifier.padding(top = 12.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                StatTile(formatClock(session.activeMs), stringResource(R.string.active_time), Modifier.weight(1f), accent = true)
+                StatTile(formatElapsed(session.activeMs), stringResource(R.string.active_time), Modifier.weight(1f), accent = true)
                 StatTile(logs.count { !it.skipped }.toString(), stringResource(R.string.sets_label), Modifier.weight(1f))
                 StatTile(logs.sumOf { (it.weightKg ?: 0) * (it.confirmedReps ?: 0) }.toString(), stringResource(R.string.volume_kg), Modifier.weight(1f))
             }
@@ -83,7 +85,7 @@ fun SummaryScreen(c: AppContainer, onDone: () -> Unit) {
         }
         Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
             OutlinedButton(onClick = { c.workoutController.clearFinished(); onDone() }, Modifier.height(56.dp)) { Text(stringResource(R.string.discard)) }
-            Button(onClick = { scope.launch { c.workoutController.saveFinished(logs.toList(), rpe); onDone() } }, Modifier.weight(1f).height(56.dp),
+            Button(onClick = { scope.launch { c.workoutController.saveFinished(logs.toList(), rpe); withContext(Dispatchers.Main) { onDone() } } }, Modifier.weight(1f).height(56.dp),
                 colors = ButtonDefaults.buttonColors(containerColor = VX.Lime, contentColor = VX.Black)) { Text(stringResource(R.string.save)) }
         }
     }

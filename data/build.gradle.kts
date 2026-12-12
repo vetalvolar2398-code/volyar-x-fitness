@@ -48,3 +48,9 @@ dependencies {
     testImplementation(libs.androidx.test.core)
     testImplementation(libs.androidx.room.testing)
 }
+
+// Unit tests run once, on the debug variant (Compose UI tests need the debug-only test activity manifest).
+// The release variant is covered by lint + R8 build; this only removes a duplicate test run.
+androidComponents {
+    beforeVariants(selector().withBuildType("release")) { it.hostTests.forEach { t -> t.value.enable = false } }
+}

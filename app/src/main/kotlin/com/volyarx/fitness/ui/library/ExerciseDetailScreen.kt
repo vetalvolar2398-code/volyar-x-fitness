@@ -92,20 +92,20 @@ fun ExerciseDetailScreen(c: AppContainer, id: String, onBack: () -> Unit, onOpen
                     Icon(if (fav) Icons.Filled.Favorite else Icons.Filled.FavoriteBorder, stringResource(R.string.favorite), tint = if (fav) VX.Lime else VX.Text)
                 }
             }
-            if (ready) Row(Modifier.align(Alignment.BottomCenter).padding(8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
-                IconButton(onClick = { playing = !playing }, colors = IconButtonDefaults.iconButtonColors(containerColor = VX.Lime, contentColor = VX.Black)) {
-                    Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, stringResource(if (playing) R.string.pause else R.string.play))
-                }
-                listOf(0.5f, 1f, 1.5f).forEach { s ->
-                    FilterChip(speed == s, { speed = s }, { Text("${s}x") }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
-                }
-                FilterChip(showMuscles, { showMuscles = !showMuscles }, { Text(stringResource(R.string.muscles)) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
-                if (e.unilateral) FilterChip(left, { left = !left }, { Text(stringResource(if (left) R.string.side_left else R.string.side_right)) },
-                    colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
-            }
             if (ready) Icon(Icons.Filled.Autorenew, stringResource(R.string.drag_to_rotate), tint = VX.TextSecondary,
                 modifier = Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 18.dp))
+        }
+        if (ready) Row(Modifier.fillMaxWidth().background(VX.Black).padding(horizontal = 12.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            IconButton(onClick = { playing = !playing }, colors = IconButtonDefaults.iconButtonColors(containerColor = VX.Lime, contentColor = VX.Black)) {
+                Icon(if (playing) Icons.Filled.Pause else Icons.Filled.PlayArrow, stringResource(if (playing) R.string.pause else R.string.play))
+            }
+            listOf(0.5f, 1f, 1.5f).forEach { s ->
+                FilterChip(speed == s, { speed = s }, { Text("${s}x") }, colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
+            }
+            FilterChip(showMuscles, { showMuscles = !showMuscles }, { Text(stringResource(R.string.muscles)) },
+                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
+            if (e.unilateral) FilterChip(left, { left = !left }, { Text(stringResource(if (left) R.string.side_left else R.string.side_right)) },
+                colors = FilterChipDefaults.filterChipColors(selectedContainerColor = VX.Lime, selectedLabelColor = VX.Black))
         }
         Column(Modifier.padding(20.dp)) {
             Text(e.name(lang), style = MaterialTheme.typography.headlineMedium)
