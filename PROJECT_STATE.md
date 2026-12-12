@@ -12,7 +12,7 @@
 | Animations | 36 motions; 37 exercises READY (automated checks passed); 74 ANIMATION_PENDING; 0 expert-verified |
 | Programs | 13 templates + generator + builder |
 | Built from commit | `aac1b01` |
-| Repository | local only — private GitHub repo `volyar-x-fitness` not created yet (integration lacks permission) |
+| Repository | https://github.com/vetalvolar2398-code/volyar-x-fitness (public) |
 
 ## Release APK (1.0.0-rc1)
 | File | Size | SHA-256 |
