@@ -18,6 +18,8 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 45
+    outputs:
+      signed: ${{ steps.keystore.outputs.signed }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -71,10 +73,10 @@ jobs:
           if [ -n "$KEYSTORE_B64" ]; then
             echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/release.jks"
             echo "path=$RUNNER_TEMP/release.jks" >> "$GITHUB_OUTPUT"
-          elif [[ "$GITHUB_REF" == refs/tags/v* ]]; then
-            echo "::error::Release tags need the signing secrets (VX_KEYSTORE_BASE64 etc.)"; exit 1
+            echo "signed=true" >> "$GITHUB_OUTPUT"
           else
-            echo "No signing secret configured: release APK will be unsigned."
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::No signing secrets: release APK is unsigned and will not be published (releases are then published manually with the owner's key)."
           fi
 
       - name: Build debug and release APK
@@ -119,9 +121,9 @@ jobs:
           retention-days: 14
 
   release:
-    # Publishes a GitHub Release when a tag like v1.0.0 is pushed.
+    # Publishes a GitHub Release when a tag like v1.0.0 is pushed and signing secrets exist.
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: startsWith(github.ref, 'refs/tags/v') && needs.build.outputs.signed == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -137,6 +139,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ github.ref_name }}
         run: |
+          if gh release view "$TAG" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "Release $TAG already exists — nothing to do."; exit 0
+          fi
           cd dist
           grep release.apk SHA256SUMS.txt > SHA256SUMS-release.txt
           prerelease=""
