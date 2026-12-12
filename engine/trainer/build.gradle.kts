@@ -19,3 +19,10 @@ dependencies {
     testImplementation(libs.junit)
     testImplementation(libs.kotlinx.coroutines.test)
 }
+
+tasks.withType<Test>().configureEach {
+    systemProperty("motion", System.getProperty("motion") ?: "")
+    systemProperty("search", System.getProperty("search") ?: "")
+    systemProperty("previews", System.getProperty("previews") ?: "")
+    testLogging { showStandardStreams = System.getProperty("motionReport") != null }
+}
