@@ -32,61 +32,58 @@ object PreviewRenderer {
         g.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON)
         g.paint = GradientPaint(0f, 0f, BG_TOP, 0f, h.toFloat(), BG_BOTTOM)
         g.fillRect(0, 0, w, h)
-        val prims = SceneBuilder.build(m.frameAt(phase), cam, w.toFloat(), h.toFloat(), highlighted)
+        val fit = SceneBuilder.fitCamera(m, cam, w.toFloat(), h.toFloat())
+        val prims = SceneBuilder.build(m.frameAt(phase), fit, w.toFloat(), h.toFloat(), highlighted)
         for (p in prims) draw(g, p)
         if (label != null) { g.color = Color(0x9C, 0xA3, 0xAF); g.drawString(label, 8, 16) }
         g.dispose()
         return img
     }
 
-    private fun tone(t: Tone, shade: Float): Pair<Color, Color> {
-        val base = when (t) { Tone.BODY -> 0x4A505A; Tone.BODY_DARK -> 0x30343B; Tone.MUSCLE -> 0x5A616C; Tone.HEAD -> 0x4E545E; Tone.VISOR -> 0x0E1012 }
-        val c = Color(base)
-        fun sc(k: Float) = Color((c.red * k).toInt().coerceIn(0, 255), (c.green * k).toInt().coerceIn(0, 255), (c.blue * k).toInt().coerceIn(0, 255))
-        return sc(0.75f + shade * 0.9f) to sc(0.35f + shade * 0.2f)
+    /** Lit/dark colours of the light grey mannequin for a light intensity 0..1. Mirrors TrainerView. */
+    fun skin(surface: Surface, shade: Float): Pair<Color, Color> {
+        val k = if (surface == Surface.SKIN_DARK) 0.86f else 1f
+        fun g(v: Float) = Color((0xC9 * v * k).toInt().coerceIn(0, 255), (0xCD * v * k).toInt().coerceIn(0, 255), (0xD3 * v * k).toInt().coerceIn(0, 255))
+        return g(0.86f + 0.16f * shade) to g(0.42f + 0.12f * shade)
     }
 
     private fun draw(g: Graphics2D, p: Prim) {
         when (p) {
             is ShadowPrim -> {
-                g.paint = RadialGradientPaint(p.c.x, p.c.y, p.rx.coerceAtLeast(1f), floatArrayOf(0f, 1f), arrayOf(Color(0, 0, 0, 150), Color(0, 0, 0, 0)))
+                g.paint = RadialGradientPaint(p.c.x, p.c.y, p.rx.coerceAtLeast(1f), floatArrayOf(0f, 1f), arrayOf(Color(0, 0, 0, 170), Color(0, 0, 0, 0)))
                 g.fill(Ellipse2D.Float(p.c.x - p.rx, p.c.y - p.ry, p.rx * 2, p.ry * 2))
             }
-            is CapsulePrim -> {
-                val path = capsule(p.a, p.b, p.ra, p.rb)
-                val (lit, dark) = tone(p.tone, p.shade)
-                val nx = -(p.b.y - p.a.y); val ny = p.b.x - p.a.x
-                val l = sqrt(nx * nx + ny * ny).coerceAtLeast(1e-3f)
-                val sgn = if ((nx * p.lightDir.x + ny * p.lightDir.y) < 0) 1f else -1f
-                val mx = (p.a.x + p.b.x) / 2; val my = (p.a.y + p.b.y) / 2; val r = (p.ra + p.rb) / 2
-                if (p.tone == Tone.VISOR) {
-                    g.color = Color(0x0B, 0x0C, 0x0E); g.fill(path)
-                    g.stroke = BasicStroke(1.2f); g.color = Color(LIME.red, LIME.green, LIME.blue, 200); g.draw(path)
-                } else if (p.tone == Tone.MUSCLE) {
-                    val alpha = (60 + 120 * p.shade).toInt().coerceIn(0, 255)
-                    g.paint = GradientPaint(mx + sgn * nx / l * r, my + sgn * ny / l * r, Color(lit.red, lit.green, lit.blue, alpha),
-                        mx - sgn * nx / l * r, my - sgn * ny / l * r, Color(dark.red, dark.green, dark.blue, alpha / 2))
-                    g.fill(path)
+            is PolyPrim -> {
+                val path = Path2D.Float()
+                path.moveTo(p.xy[0], p.xy[1])
+                var i = 2
+                while (i < p.xy.size) { path.lineTo(p.xy[i], p.xy[i + 1]); i += 2 }
+                path.closePath()
+                g.stroke = BasicStroke(p.line.coerceAtLeast(0.6f), BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)
+                if (p.surface == Surface.MUSCLE) {
                     if (p.highlight > 0f) {
-                        g.color = Color(LIME.red, LIME.green, LIME.blue, (170 * p.highlight).toInt().coerceIn(0, 255))
+                        val a = (0.55f + 0.4f * p.highlight).coerceIn(0f, 1f)
+                        g.paint = GradientPaint(p.g0.x, p.g0.y, Color(0xD4, 0xFF, 0x7A, (255 * a).toInt()), p.g1.x, p.g1.y, Color(0x7F, 0xC8, 0x1E, (255 * a).toInt()))
                         g.fill(path)
+                        g.color = Color(0xE6, 0xFF, 0xA8, (220 * a).toInt()); g.draw(path)
+                    } else {
+                        g.paint = GradientPaint(p.g0.x, p.g0.y, Color(255, 255, 255, (34 * p.shade).toInt()), p.g1.x, p.g1.y, Color(0, 0, 0, (40 * p.shade).toInt()))
+                        g.fill(path)
+                        g.color = Color(0x2A, 0x2E, 0x34, (70 + 60 * p.shade).toInt()); g.draw(path)
                     }
                 } else {
-                    g.paint = GradientPaint(mx + sgn * nx / l * r, my + sgn * ny / l * r, lit, mx - sgn * nx / l * r, my - sgn * ny / l * r, dark)
+                    val (lit, dark) = skin(p.surface, p.shade)
+                    g.paint = GradientPaint(p.g0.x, p.g0.y, lit, p.g1.x, p.g1.y, dark)
                     g.fill(path)
+                    g.color = Color(0x1C, 0x1F, 0x24, 200); g.draw(path)
                 }
-            }
-            is SpherePrim -> {
-                val (lit, dark) = tone(p.tone, p.shade)
-                g.paint = RadialGradientPaint(p.c.x - p.lightDir.x * -p.r * 0.4f, p.c.y + p.lightDir.y * p.r * 0.4f - p.r * 0.3f, p.r * 1.3f, floatArrayOf(0f, 1f), arrayOf(lit, dark))
-                g.fill(Ellipse2D.Float(p.c.x - p.r, p.c.y - p.r, p.r * 2, p.r * 2))
             }
             is BellPrim -> {
                 val ang = atan2((p.handleTop.y - p.c.y).toDouble(), (p.handleTop.x - p.c.x).toDouble())
                 val dist = sqrt((p.handleTop.x - p.c.x) * (p.handleTop.x - p.c.x) + (p.handleTop.y - p.c.y) * (p.handleTop.y - p.c.y))
                 // handle: arc around the handle top
                 g.stroke = BasicStroke(p.stroke, BasicStroke.CAP_ROUND, BasicStroke.JOIN_ROUND)
-                g.color = Color(0x2A, 0x2D, 0x33)
+                g.color = Color(0x55, 0x5A, 0x62)
                 val hx = p.c.x + cos(ang).toFloat() * (dist * 0.55f); val hy = p.c.y + sin(ang).toFloat() * (dist * 0.55f)
                 val rr = dist * 0.5f
                 val arc = Arc2D.Float(hx - p.handleHalfWidth, hy - rr, p.handleHalfWidth * 2, rr * 2, 0f, 360f, Arc2D.OPEN)
@@ -96,13 +93,13 @@ object PreviewRenderer {
                 g.transform = tx
                 @Suppress("UNUSED_VARIABLE") val unused = arc
                 g.paint = RadialGradientPaint(p.c.x - p.r * 0.35f, p.c.y - p.r * 0.4f, p.r * 1.4f, floatArrayOf(0f, 0.5f, 1f),
-                    arrayOf(Color(0x70, 0x76, 0x80), Color(0x24, 0x27, 0x2C), Color(0x0C, 0x0D, 0x10)))
+                    arrayOf(Color(0xA8, 0xAE, 0xB6), Color(0x4A, 0x4F, 0x57), Color(0x1A, 0x1C, 0x20)))
                 g.fill(Ellipse2D.Float(p.c.x - p.r, p.c.y - p.r, p.r * 2, p.r * 2))
             }
         }
     }
 
-    private fun capsule(a: P2, b: P2, ra: Float, rb: Float): Path2D.Float {
+    @Suppress("unused") private fun capsule(a: P2, b: P2, ra: Float, rb: Float): Path2D.Float {
         val dx = b.x - a.x; val dy = b.y - a.y
         val len = sqrt(dx * dx + dy * dy)
         val path = Path2D.Float()

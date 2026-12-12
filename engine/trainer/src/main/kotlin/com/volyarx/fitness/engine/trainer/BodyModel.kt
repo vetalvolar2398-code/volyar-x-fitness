@@ -38,12 +38,16 @@ object BodyModel {
         fun at(h: Float) = pel + up * (Anthro.SPINE * h)
         // torso front
         for (s in listOf(-1f, 1f)) {
-            out += MusclePatch(Muscle.CHEST, at(0.8f) + lat * (0.025f * s) + fwd * 0.1f, at(0.8f) + lat * (0.13f * s) + fwd * 0.085f, 0.06f, 0.055f, fwd, "torso")
+            out += MusclePatch(Muscle.CHEST, at(0.79f) + lat * (0.03f * s) + fwd * 0.135f, at(0.83f) + lat * (0.135f * s) + fwd * 0.11f, 0.055f, 0.045f, fwd, "torso")
             out += MusclePatch(Muscle.OBLIQUES, at(0.3f) + lat * (0.12f * s) + fwd * 0.04f, at(0.55f) + lat * (0.14f * s) + fwd * 0.03f, 0.04f, 0.045f, (fwd + lat * s).normalized(), "torso")
             out += MusclePatch(Muscle.LATS, at(0.45f) + lat * (0.1f * s) - fwd * 0.07f, at(0.8f) + lat * (0.16f * s) - fwd * 0.06f, 0.05f, 0.065f, (-fwd + lat * (0.6f * s)).normalized(), "torso")
-            out += MusclePatch(Muscle.GLUTES, pel + lat * (0.07f * s) - fwd * 0.08f - up * 0.03f, pel + lat * (0.075f * s) - fwd * 0.07f + up * 0.06f, 0.075f, 0.06f, -fwd, "pelvis")
+            out += MusclePatch(Muscle.GLUTES, pel + lat * (0.07f * s) - fwd * 0.1f - up * 0.09f, pel + lat * (0.075f * s) - fwd * 0.095f + up * 0.0f, 0.075f, 0.06f, -fwd, "pelvis")
         }
-        out += MusclePatch(Muscle.ABS, at(0.18f) + fwd * 0.11f, at(0.62f) + fwd * 0.12f, 0.06f, 0.07f, fwd, "torso")
+        // six-pack: three rows of paired blocks
+        for (row in 0..2) for (s in listOf(-1f, 1f)) {
+            val h0 = 0.2f + row * 0.135f
+            out += MusclePatch(Muscle.ABS, at(h0) + lat * (0.032f * s) + fwd * 0.112f, at(h0 + 0.1f) + lat * (0.034f * s) + fwd * 0.118f, 0.03f, 0.031f, fwd, "torso")
+        }
         out += MusclePatch(Muscle.UPPER_BACK, at(0.68f) - fwd * 0.1f, at(0.9f) - fwd * 0.09f, 0.08f, 0.09f, -fwd, "torso")
         out += MusclePatch(Muscle.TRAPS, at(0.92f) - fwd * 0.04f + lat * 0.05f, at(0.92f) - fwd * 0.04f - lat * 0.05f, 0.06f, 0.06f, (up - fwd).normalized(), "torso")
         out += MusclePatch(Muscle.LOWER_BACK, at(0.08f) - fwd * 0.09f, at(0.42f) - fwd * 0.09f, 0.055f, 0.05f, -fwd, "torso")
@@ -57,8 +61,8 @@ object BodyModel {
             val shinDir = (ankle - knee).normalized()
             val shinFront = (shinDir cross legAxis).normalized()
             val side = if (left) "l" else "r"
-            out += MusclePatch(Muscle.QUADRICEPS, Vec3.lerp(hip, knee, 0.2f) + thighFront * 0.045f, Vec3.lerp(hip, knee, 0.85f) + thighFront * 0.03f, 0.055f, 0.04f, thighFront, "${side}_thigh")
-            out += MusclePatch(Muscle.HAMSTRINGS, Vec3.lerp(hip, knee, 0.25f) - thighFront * 0.045f, Vec3.lerp(hip, knee, 0.85f) - thighFront * 0.03f, 0.055f, 0.04f, -thighFront, "${side}_thigh")
+            out += MusclePatch(Muscle.QUADRICEPS, Vec3.lerp(hip, knee, 0.2f) + thighFront * 0.075f, Vec3.lerp(hip, knee, 0.85f) + thighFront * 0.05f, 0.055f, 0.04f, thighFront, "${side}_thigh")
+            out += MusclePatch(Muscle.HAMSTRINGS, Vec3.lerp(hip, knee, 0.25f) - thighFront * 0.065f, Vec3.lerp(hip, knee, 0.85f) - thighFront * 0.045f, 0.055f, 0.04f, -thighFront, "${side}_thigh")
             val inner = (legAxis * -s)
             out += MusclePatch(Muscle.ADDUCTORS, Vec3.lerp(hip, knee, 0.1f) + inner * 0.04f, Vec3.lerp(hip, knee, 0.6f) + inner * 0.035f, 0.045f, 0.03f, inner, "${side}_thigh")
             out += MusclePatch(Muscle.HIP_FLEXORS, hip + thighFront * 0.05f + up * 0.04f, Vec3.lerp(hip, knee, 0.2f) + thighFront * 0.05f, 0.035f, 0.035f, thighFront, "${side}_thigh")

@@ -2,7 +2,7 @@
 
 | Field | Value |
 |---|---|
-| Version | 1.0.0-rc1 (versionCode 1) |
+| Version | 1.0.0-rc2 (versionCode 2) |
 | applicationId | com.volyarx.fitness (debug: com.volyarx.fitness.debug) |
 | Release status | **RELEASE CANDIDATE** — built, signed, automated tests PASS; not yet tested on a physical device |
 | Build | PASS — `assembleDebug`, `assembleRelease` (R8, signed v2) |
@@ -11,14 +11,17 @@
 | Exercises | 111 (RU/EN; IT names/UI, texts fall back to EN) |
 | Animations | 36 motions; 37 exercises READY (automated checks passed); 74 ANIMATION_PENDING; 0 expert-verified |
 | Programs | 13 templates + generator + builder |
-| Built from commit | `89a6bd4` |
+| Built from commit | see tag v1.0.0-rc2 |
 | Repository | https://github.com/vetalvolar2398-code/volyar-x-fitness (public) |
 
-## Release APK (1.0.0-rc1)
+## Release APK (1.0.0-rc2)
 | File | Size | SHA-256 |
 |---|---|---|
-| VolyarX-Fitness-1.0.0-rc1-release.apk | 2 352 425 B | `a9a8cf298f7992e347e61979b452b156ee97e0ffe94af1a7490c1c5b581b19c7` |
-| VolyarX-Fitness-1.0.0-rc1-debug.apk | 21 514 478 B | `b9626c4c4746269c8a503ede19aac3d71e980436992554fff0ed26ad786f7993` |
+| VolyarX-Fitness-1.0.0-rc2-release.apk | 2 368 805 B | `ba4306c0a503c7ba95cbc9255f2cd8963193f7c7811b466c6e354be258eebd18` |
+
+Published on GitHub Releases (tag v1.0.0-rc2) by the publish-release workflow. Previous: v1.0.0-rc1.
+
+3D trainer: light grey anatomical mannequin (lofted cross-sections, `engine/trainer/Mannequin.kt`), green highlight of working muscles, auto-framing (`SceneBuilder.fitCamera`).
 
 Signing certificate SHA-256: `2F:07:AE:80:F5:4D:BB:93:81:6F:C5:AA:06:EF:95:E7:C8:BC:A7:B0:F7:ED:0B:25:F8:7C:32:0C:AE:F5:70:3B`
 

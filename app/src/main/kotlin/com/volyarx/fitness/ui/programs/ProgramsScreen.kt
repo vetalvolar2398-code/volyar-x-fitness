@@ -93,7 +93,7 @@ fun ProgramsScreen(c: AppContainer, onProgram: (String) -> Unit, onBuilder: (Lon
         items(ProgramLibrary.all, key = { it.id }) { p ->
             VxCard(Modifier.fillMaxWidth(), onClick = { onProgram(p.id) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    TrainerView(Motions.forAsset(c.library[p.entries.first().exerciseId]?.animationAsset), Modifier.size(72.dp), playing = false, fixedPhase = 0.4f, distance = 2.6f)
+                    TrainerView(Motions.forAsset(c.library[p.entries.first().exerciseId]?.animationAsset), Modifier.size(72.dp), playing = false, fixedPhase = 0.4f)
                     Column(Modifier.weight(1f)) {
                         Text(p.name.get(lang), fontWeight = FontWeight.Bold)
                         Text(p.description.get(lang), color = VX.TextSecondary, style = MaterialTheme.typography.bodySmall, maxLines = 2)
