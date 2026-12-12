@@ -1,0 +1,1207 @@
+{
+  "schemaVersion": 1,
+  "catalogVersion": "1.0.0",
+  "totalExercises": 111,
+  "animationReady": 37,
+  "animationPending": 74,
+  "expertVerified": 0,
+  "note": "READY = procedural animation exists and passes automated biomechanical checks. No exercise has been verified by a qualified coach yet.",
+  "families": {
+    "ARMS": {
+      "total": 5,
+      "ready": 1
+    },
+    "CARRY": {
+      "total": 8,
+      "ready": 5
+    },
+    "CHEST": {
+      "total": 3,
+      "ready": 0
+    },
+    "CLEAN": {
+      "total": 6,
+      "ready": 2
+    },
+    "COMPLEX": {
+      "total": 3,
+      "ready": 0
+    },
+    "CONDITIONING": {
+      "total": 2,
+      "ready": 1
+    },
+    "COOL_DOWN": {
+      "total": 3,
+      "ready": 1
+    },
+    "CORE": {
+      "total": 11,
+      "ready": 3
+    },
+    "DEADLIFT": {
+      "total": 7,
+      "ready": 5
+    },
+    "GRIP": {
+      "total": 3,
+      "ready": 0
+    },
+    "LUNGE": {
+      "total": 11,
+      "ready": 2
+    },
+    "MOBILITY": {
+      "total": 2,
+      "ready": 0
+    },
+    "POSTERIOR_CHAIN": {
+      "total": 3,
+      "ready": 0
+    },
+    "PRESS": {
+      "total": 12,
+      "ready": 5
+    },
+    "ROW": {
+      "total": 6,
+      "ready": 1
+    },
+    "SHOULDERS": {
+      "total": 3,
+      "ready": 0
+    },
+    "SNATCH": {
+      "total": 4,
+      "ready": 1
+    },
+    "SPORT": {
+      "total": 3,
+      "ready": 0
+    },
+    "SQUAT": {
+      "total": 7,
+      "ready": 4
+    },
+    "SWING": {
+      "total": 5,
+      "ready": 2
+    },
+    "WARM_UP": {
+      "total": 4,
+      "ready": 4
+    }
+  },
+  "exercises": [
+    {
+      "id": "kb_two_hand_swing",
+      "nameRu": "Мах гирей двумя руками",
+      "nameEn": "Two-Hand Swing",
+      "family": "SWING",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_swing_2h"
+    },
+    {
+      "id": "kb_one_hand_swing",
+      "nameRu": "Мах гирей одной рукой",
+      "nameEn": "One-Hand Swing",
+      "family": "SWING",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_swing_1h"
+    },
+    {
+      "id": "kb_alternating_swing",
+      "nameRu": "Мах со сменой рук",
+      "nameEn": "Alternating Swing",
+      "family": "SWING",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_dead_stop_swing",
+      "nameRu": "Мах с остановкой",
+      "nameEn": "Dead-Stop Swing",
+      "family": "SWING",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_swing",
+      "nameRu": "Мах двумя гирями",
+      "nameEn": "Double Kettlebell Swing",
+      "family": "SWING",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_single_clean",
+      "nameRu": "Взятие гири на грудь",
+      "nameEn": "Single Kettlebell Clean",
+      "family": "CLEAN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_clean"
+    },
+    {
+      "id": "kb_double_clean",
+      "nameRu": "Взятие двух гирь на грудь",
+      "nameEn": "Double Clean",
+      "family": "CLEAN",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_dead_clean",
+      "nameRu": "Взятие на грудь с пола",
+      "nameEn": "Dead Clean",
+      "family": "CLEAN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_hang_clean",
+      "nameRu": "Взятие на грудь из виса",
+      "nameEn": "Hang Clean",
+      "family": "CLEAN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_clean_and_press",
+      "nameRu": "Взятие на грудь и жим",
+      "nameEn": "Clean and Press",
+      "family": "CLEAN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_clean_and_press"
+    },
+    {
+      "id": "kb_clean_and_squat",
+      "nameRu": "Взятие на грудь и присед",
+      "nameEn": "Clean and Front Squat",
+      "family": "CLEAN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_single_snatch",
+      "nameRu": "Рывок гири",
+      "nameEn": "Kettlebell Snatch",
+      "family": "SNATCH",
+      "difficulty": "ADVANCED",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_snatch"
+    },
+    {
+      "id": "kb_half_snatch",
+      "nameRu": "Полурывок",
+      "nameEn": "Half Snatch",
+      "family": "SNATCH",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_snatch",
+      "nameRu": "Рывок двух гирь",
+      "nameEn": "Double Snatch",
+      "family": "SNATCH",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_dead_snatch",
+      "nameRu": "Рывок с пола",
+      "nameEn": "Dead Snatch",
+      "family": "SNATCH",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_strict_press",
+      "nameRu": "Жим гири стоя",
+      "nameEn": "Strict Press",
+      "family": "PRESS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_strict_press"
+    },
+    {
+      "id": "kb_military_press",
+      "nameRu": "Армейский жим",
+      "nameEn": "Military Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_push_press",
+      "nameRu": "Швунг жимовой",
+      "nameEn": "Push Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_push_press"
+    },
+    {
+      "id": "kb_double_press",
+      "nameRu": "Жим двух гирь",
+      "nameEn": "Double Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_double_press"
+    },
+    {
+      "id": "kb_bottoms_up_press",
+      "nameRu": "Жим гири дном вверх",
+      "nameEn": "Bottoms-Up Press",
+      "family": "PRESS",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_seated_press",
+      "nameRu": "Жим сидя",
+      "nameEn": "Seated Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_half_kneeling_press",
+      "nameRu": "Жим с колена",
+      "nameEn": "Half-Kneeling Press",
+      "family": "PRESS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_half_kneeling_press"
+    },
+    {
+      "id": "kb_tall_kneeling_press",
+      "nameRu": "Жим стоя на коленях",
+      "nameEn": "Tall-Kneeling Press",
+      "family": "PRESS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_floor_press",
+      "nameRu": "Жим гири лёжа на полу",
+      "nameEn": "Single-Arm Floor Press",
+      "family": "PRESS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_floor_press"
+    },
+    {
+      "id": "kb_double_floor_press",
+      "nameRu": "Жим двух гирь лёжа на полу",
+      "nameEn": "Double Floor Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_see_saw_press",
+      "nameRu": "Попеременный жим двух гирь",
+      "nameEn": "See-Saw Press",
+      "family": "PRESS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_push_press",
+      "nameRu": "Жимовой швунг двух гирь",
+      "nameEn": "Double Push Press",
+      "family": "PRESS",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_goblet_squat",
+      "nameRu": "Гоблет-присед",
+      "nameEn": "Goblet Squat",
+      "family": "SQUAT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_goblet_squat"
+    },
+    {
+      "id": "kb_front_rack_squat",
+      "nameRu": "Присед с гирей в стойке",
+      "nameEn": "Front Rack Squat",
+      "family": "SQUAT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_front_squat",
+      "nameRu": "Присед с двумя гирями в стойке",
+      "nameEn": "Double Front Squat",
+      "family": "SQUAT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_double_front_squat"
+    },
+    {
+      "id": "kb_sumo_squat",
+      "nameRu": "Присед сумо с гирей",
+      "nameEn": "Sumo Squat",
+      "family": "SQUAT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_sumo_squat"
+    },
+    {
+      "id": "kb_split_squat",
+      "nameRu": "Сплит-присед с гирей",
+      "nameEn": "Goblet Split Squat",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_goblet_split_squat"
+    },
+    {
+      "id": "kb_bulgarian_split_squat",
+      "nameRu": "Болгарский сплит-присед",
+      "nameEn": "Bulgarian Split Squat",
+      "family": "LUNGE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_squat_to_press",
+      "nameRu": "Присед с жимом (трастер)",
+      "nameEn": "Squat to Press (Thruster)",
+      "family": "SQUAT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_squat_to_press"
+    },
+    {
+      "id": "kb_overhead_squat",
+      "nameRu": "Присед с гирей над головой",
+      "nameEn": "Overhead Squat",
+      "family": "SQUAT",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_cossack_squat",
+      "nameRu": "Казачий присед",
+      "nameEn": "Cossack Squat",
+      "family": "SQUAT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_deadlift",
+      "nameRu": "Становая тяга с гирей",
+      "nameEn": "Kettlebell Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_deadlift"
+    },
+    {
+      "id": "kb_sumo_deadlift",
+      "nameRu": "Становая тяга сумо",
+      "nameEn": "Sumo Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_sumo_deadlift"
+    },
+    {
+      "id": "kb_romanian_deadlift",
+      "nameRu": "Румынская тяга",
+      "nameEn": "Romanian Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_romanian_deadlift"
+    },
+    {
+      "id": "kb_single_leg_deadlift",
+      "nameRu": "Тяга на одной ноге",
+      "nameEn": "Single-Leg Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_single_leg_deadlift"
+    },
+    {
+      "id": "kb_suitcase_deadlift",
+      "nameRu": "Тяга «чемодан»",
+      "nameEn": "Suitcase Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_suitcase_deadlift"
+    },
+    {
+      "id": "kb_double_deadlift",
+      "nameRu": "Становая тяга с двумя гирями",
+      "nameEn": "Double Kettlebell Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_staggered_deadlift",
+      "nameRu": "Тяга в разножке",
+      "nameEn": "Staggered-Stance Deadlift",
+      "family": "DEADLIFT",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_single_arm_row",
+      "nameRu": "Тяга гири в наклоне одной рукой",
+      "nameEn": "Single-Arm Bent-Over Row",
+      "family": "ROW",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_bent_over_row"
+    },
+    {
+      "id": "kb_bent_over_row",
+      "nameRu": "Тяга двух гирь в наклоне",
+      "nameEn": "Bent-Over Row",
+      "family": "ROW",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_row",
+      "nameRu": "Попеременная тяга двух гирь",
+      "nameEn": "Alternating Double Row",
+      "family": "ROW",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_renegade_row",
+      "nameRu": "Тяга в планке (ренегат)",
+      "nameEn": "Renegade Row",
+      "family": "ROW",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_gorilla_row",
+      "nameRu": "Тяга «горилла»",
+      "nameEn": "Gorilla Row",
+      "family": "ROW",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_supported_row",
+      "nameRu": "Тяга с опорой",
+      "nameEn": "Supported Row",
+      "family": "ROW",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_forward_lunge",
+      "nameRu": "Выпад вперёд",
+      "nameEn": "Forward Lunge",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_reverse_lunge",
+      "nameRu": "Обратный выпад",
+      "nameEn": "Reverse Lunge",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_walking_lunge",
+      "nameRu": "Выпады в движении",
+      "nameEn": "Walking Lunge",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_goblet_lunge",
+      "nameRu": "Гоблет-выпад",
+      "nameEn": "Goblet Lunge",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_front_rack_lunge",
+      "nameRu": "Выпад с гирей в стойке",
+      "nameEn": "Front Rack Lunge",
+      "family": "LUNGE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_overhead_lunge",
+      "nameRu": "Выпад с гирей над головой",
+      "nameEn": "Overhead Lunge",
+      "family": "LUNGE",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_curtsy_lunge",
+      "nameRu": "Перекрёстный выпад",
+      "nameEn": "Curtsy Lunge",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_step_up",
+      "nameRu": "Зашагивание с гирей",
+      "nameEn": "Kettlebell Step-Up",
+      "family": "LUNGE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_lateral_lunge",
+      "nameRu": "Боковой выпад с гирей",
+      "nameEn": "Goblet Lateral Lunge",
+      "family": "LUNGE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_goblet_lateral_lunge"
+    },
+    {
+      "id": "kb_turkish_get_up",
+      "nameRu": "Турецкий подъём",
+      "nameEn": "Turkish Get-Up",
+      "family": "CORE",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_half_get_up",
+      "nameRu": "Половина турецкого подъёма",
+      "nameEn": "Half Turkish Get-Up",
+      "family": "CORE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_windmill",
+      "nameRu": "Мельница",
+      "nameEn": "Kettlebell Windmill",
+      "family": "CORE",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_halo",
+      "nameRu": "Гало",
+      "nameEn": "Halo",
+      "family": "CORE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_around_the_world",
+      "nameRu": "Передача вокруг корпуса",
+      "nameEn": "Around the World",
+      "family": "CORE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_figure_eight",
+      "nameRu": "Восьмёрка",
+      "nameEn": "Figure Eight",
+      "family": "CORE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_russian_twist",
+      "nameRu": "Русский твист с гирей",
+      "nameEn": "Russian Twist",
+      "family": "CORE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_russian_twist"
+    },
+    {
+      "id": "kb_plank_drag",
+      "nameRu": "Протяжка гири в планке",
+      "nameEn": "Plank Drag",
+      "family": "CORE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_sit_up",
+      "nameRu": "Подъём корпуса с гирей",
+      "nameEn": "Kettlebell Sit-Up",
+      "family": "CORE",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_sit_up"
+    },
+    {
+      "id": "kb_side_bend",
+      "nameRu": "Наклоны в сторону с гирей",
+      "nameEn": "Side Bend",
+      "family": "CORE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_side_bend"
+    },
+    {
+      "id": "kb_dead_bug",
+      "nameRu": "«Мёртвый жук» с гирей",
+      "nameEn": "Kettlebell Dead Bug",
+      "family": "CORE",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_pullover",
+      "nameRu": "Пуловер с гирей",
+      "nameEn": "Kettlebell Pullover",
+      "family": "CHEST",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_farmer_carry",
+      "nameRu": "Прогулка фермера",
+      "nameEn": "Farmer Carry",
+      "family": "CARRY",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_farmer_march"
+    },
+    {
+      "id": "kb_suitcase_carry",
+      "nameRu": "Переноска «чемодан»",
+      "nameEn": "Suitcase Carry",
+      "family": "CARRY",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_suitcase_march"
+    },
+    {
+      "id": "kb_rack_carry",
+      "nameRu": "Переноска в стойке",
+      "nameEn": "Rack Carry",
+      "family": "CARRY",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_rack_march"
+    },
+    {
+      "id": "kb_overhead_carry",
+      "nameRu": "Переноска над головой",
+      "nameEn": "Overhead Carry",
+      "family": "CARRY",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_overhead_march"
+    },
+    {
+      "id": "kb_bottoms_up_carry",
+      "nameRu": "Переноска дном вверх",
+      "nameEn": "Bottoms-Up Carry",
+      "family": "CARRY",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_marching_carry",
+      "nameRu": "Марш с гирями",
+      "nameEn": "Marching Carry",
+      "family": "CARRY",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_farmer_march"
+    },
+    {
+      "id": "kb_double_rack_carry",
+      "nameRu": "Переноска двух гирь в стойке",
+      "nameEn": "Double Rack Carry",
+      "family": "CARRY",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_mixed_carry",
+      "nameRu": "Смешанная переноска",
+      "nameEn": "Mixed Carry",
+      "family": "CARRY",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_horn_curl",
+      "nameRu": "Сгибание рук с гирей за рога",
+      "nameEn": "Horn Curl",
+      "family": "ARMS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_horn_curl"
+    },
+    {
+      "id": "kb_single_curl",
+      "nameRu": "Сгибание руки с гирей",
+      "nameEn": "Single-Arm Curl",
+      "family": "ARMS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_overhead_triceps_extension",
+      "nameRu": "Разгибание рук из-за головы",
+      "nameEn": "Overhead Triceps Extension",
+      "family": "ARMS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_skull_crusher",
+      "nameRu": "Французский жим лёжа",
+      "nameEn": "Lying Triceps Extension",
+      "family": "ARMS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_kickback",
+      "nameRu": "Разгибание руки в наклоне",
+      "nameEn": "Triceps Kickback",
+      "family": "ARMS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_push_up_on_bells",
+      "nameRu": "Отжимания на гирях",
+      "nameEn": "Kettlebell Push-Up",
+      "family": "CHEST",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_floor_flye",
+      "nameRu": "Разведение рук лёжа на полу",
+      "nameEn": "Floor Flye",
+      "family": "CHEST",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_upright_row",
+      "nameRu": "Тяга к подбородку",
+      "nameEn": "Upright Row",
+      "family": "SHOULDERS",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_front_raise",
+      "nameRu": "Подъём гири перед собой",
+      "nameEn": "Front Raise",
+      "family": "SHOULDERS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_lateral_raise",
+      "nameRu": "Подъём гирь в стороны",
+      "nameEn": "Lateral Raise",
+      "family": "SHOULDERS",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_arm_bar",
+      "nameRu": "Армбар",
+      "nameEn": "Kettlebell Arm Bar",
+      "family": "MOBILITY",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_glute_bridge",
+      "nameRu": "Ягодичный мост с гирей",
+      "nameEn": "Kettlebell Glute Bridge",
+      "family": "POSTERIOR_CHAIN",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_hip_thrust",
+      "nameRu": "Ягодичный мост с опорой",
+      "nameEn": "Kettlebell Hip Thrust",
+      "family": "POSTERIOR_CHAIN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_good_morning",
+      "nameRu": "Наклоны с гирей у груди",
+      "nameEn": "Goblet Good Morning",
+      "family": "POSTERIOR_CHAIN",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_bottoms_up_hold",
+      "nameRu": "Удержание гири дном вверх",
+      "nameEn": "Bottoms-Up Hold",
+      "family": "GRIP",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_hand_to_hand_pass",
+      "nameRu": "Перехваты гири",
+      "nameEn": "Hand-to-Hand Pass",
+      "family": "GRIP",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_horn_hold",
+      "nameRu": "Удержание за рога",
+      "nameEn": "Horn Pinch Hold",
+      "family": "GRIP",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "bw_squat",
+      "nameRu": "Приседание без веса",
+      "nameEn": "Bodyweight Squat",
+      "family": "WARM_UP",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:bw_squat"
+    },
+    {
+      "id": "bw_hip_hinge",
+      "nameRu": "Наклон в тазобедренных суставах",
+      "nameEn": "Hip Hinge Drill",
+      "family": "WARM_UP",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:bw_hip_hinge"
+    },
+    {
+      "id": "bw_arm_sweeps",
+      "nameRu": "Махи руками",
+      "nameEn": "Arm Sweeps",
+      "family": "WARM_UP",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:bw_arm_sweeps"
+    },
+    {
+      "id": "bw_march",
+      "nameRu": "Марш на месте",
+      "nameEn": "March in Place",
+      "family": "WARM_UP",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:bw_march"
+    },
+    {
+      "id": "bw_forward_fold",
+      "nameRu": "Наклон вперёд стоя",
+      "nameEn": "Standing Forward Fold",
+      "family": "COOL_DOWN",
+      "difficulty": "BEGINNER",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:bw_forward_fold"
+    },
+    {
+      "id": "kb_goblet_prying_squat",
+      "nameRu": "Гоблет-присед с удержанием",
+      "nameEn": "Goblet Prying Squat",
+      "family": "MOBILITY",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_hip_flexor_stretch",
+      "nameRu": "Растяжка сгибателей бедра",
+      "nameEn": "Half-Kneeling Hip Flexor Stretch",
+      "family": "COOL_DOWN",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "bw_childs_pose",
+      "nameRu": "Поза ребёнка",
+      "nameEn": "Child's Pose",
+      "family": "COOL_DOWN",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_jerk",
+      "nameRu": "Толчок гири",
+      "nameEn": "Kettlebell Jerk",
+      "family": "SPORT",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_double_jerk",
+      "nameRu": "Толчок двух гирь",
+      "nameEn": "Double Jerk",
+      "family": "SPORT",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_long_cycle",
+      "nameRu": "Толчок по длинному циклу",
+      "nameEn": "Long Cycle Clean and Jerk",
+      "family": "SPORT",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_complex_swing_clean_press",
+      "nameRu": "Комплекс: мах + взятие + жим",
+      "nameEn": "Complex: Swing–Clean–Press",
+      "family": "COMPLEX",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_complex_double_clean_press",
+      "nameRu": "Комплекс: взятие двух гирь и жим",
+      "nameEn": "Complex: Double Clean & Press",
+      "family": "COMPLEX",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_complex_deadlift_swing_squat",
+      "nameRu": "Комплекс: тяга + мах + присед",
+      "nameEn": "Complex: Deadlift–Swing–Squat",
+      "family": "COMPLEX",
+      "difficulty": "BEGINNER",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    },
+    {
+      "id": "kb_high_pull",
+      "nameRu": "Высокая тяга",
+      "nameEn": "Kettlebell High Pull",
+      "family": "CONDITIONING",
+      "difficulty": "INTERMEDIATE",
+      "animationStatus": "READY",
+      "verificationStatus": "AUTOMATED_CHECKS_PASSED",
+      "animationAsset": "motion:kb_high_pull"
+    },
+    {
+      "id": "kb_swing_burpee",
+      "nameRu": "Бёрпи с махом",
+      "nameEn": "Swing Burpee",
+      "family": "CONDITIONING",
+      "difficulty": "ADVANCED",
+      "animationStatus": "ANIMATION_PENDING",
+      "verificationStatus": "UNVERIFIED",
+      "animationAsset": null
+    }
+  ]
+}
