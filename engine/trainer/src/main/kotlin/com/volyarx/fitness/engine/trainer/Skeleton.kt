@@ -28,6 +28,9 @@ class BodyFrame(
     val kettlebells: List<Kettlebell>,
     /** Flexion axis of each limb, keyed by its proximal joint (shoulders, hips). Used for muscle shading. */
     val limbAxes: Map<Joint, Vec3> = emptyMap(),
+    /** Pelvis (root) orientation: up and lateral axes. The trunk can pitch relative to it (hip hinge). */
+    val rootUp: Vec3 = trunkUp,
+    val rootLat: Vec3 = trunkLateral,
 ) {
     operator fun get(j: Joint): Vec3 = joints.getValue(j)
 }
@@ -170,7 +173,7 @@ object Skeleton {
                 listOf(Kettlebell(h + Vec3(0f, -(r * 0.55f), 0f) + tFwd * 0.02f, h + Vec3(0f, 0.02f, 0f), r))
             }
         }
-        return BodyFrame(world, tUp, tLat, tFwd, bells, axes)
+        return BodyFrame(world, tUp, tLat, tFwd, bells, axes, root * Vec3.Y, root * Vec3.X)
     }
 
     /** Lying bodies rest on the surface of the back/limbs rather than on joint centres. */
