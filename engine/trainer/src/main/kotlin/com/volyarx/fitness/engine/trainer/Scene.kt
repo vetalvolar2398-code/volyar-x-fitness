@@ -59,6 +59,22 @@ object SceneBuilder {
         fun scale(p: Vec3, r: Float) = r * focal / depth(p).coerceAtLeast(0.1f)
         fun dir2(v: Vec3): P2 { val x = v dot right; val y = -(v dot up); val l = kotlin.math.sqrt(x * x + y * y).coerceAtLeast(1e-4f); return P2(x / l, y / l) }
         val viewDir: Vec3 get() = fwd
+
+        /**
+         * Column-major OpenGL view-projection matrix equivalent to [project] (same focal length and the
+         * principal point at 52 % of the height), with depth mapped from [near]..[far] metres.
+         */
+        fun viewProj(near: Float = 0.1f, far: Float = 30f): FloatArray {
+            val sx = 2f * focal / width; val sy = 2f * focal / height
+            val a = (far + near) / (far - near); val b = -2f * far * near / (far - near)
+            val rows = arrayOf(
+                floatArrayOf(right.x * sx, right.y * sx, right.z * sx, -(right dot pos) * sx),
+                floatArrayOf(up.x * sy - fwd.x * 0.04f, up.y * sy - fwd.y * 0.04f, up.z * sy - fwd.z * 0.04f, -(up dot pos) * sy + (fwd dot pos) * 0.04f),
+                floatArrayOf(fwd.x * a, fwd.y * a, fwd.z * a, -(fwd dot pos) * a + b),
+                floatArrayOf(fwd.x, fwd.y, fwd.z, -(fwd dot pos)),
+            )
+            return FloatArray(16) { i -> rows[i % 4][i / 4] }
+        }
     }
 
     /**

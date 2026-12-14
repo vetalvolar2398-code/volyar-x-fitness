@@ -94,7 +94,7 @@ fun HomeScreen(c: AppContainer, hasActive: Boolean, onResume: () -> Unit, onGene
                     Text(stringResource(R.string.home_today), style = MaterialTheme.typography.titleLarge)
                     Text("${profile.level.label(lang)} · ${profile.goal.label(lang)}", color = VX.TextSecondary, style = MaterialTheme.typography.bodySmall)
                 }
-                TrainerView(Motions.forAsset("motion:kb_swing_2h"), Modifier.size(96.dp), background = false)
+                TrainerView(Motions.forAsset("motion:kb_swing_2h"), Modifier.size(96.dp), background = false, clearColor = VX.Graphite)
             }
             Spacer(Modifier.height(8.dp))
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {

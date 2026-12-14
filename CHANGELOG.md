@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.0.0-rc3 — 2026-12-14
+The trainer is now a real 3D model instead of geometric primitives.
+* Anatomical muscular mannequin mesh generated from the founder's original reference with image-to-3D (TRELLIS, MIT licence), rigged by `tools/character/build_avatar.py` (Blender, headless): 19-bone humanoid skeleton, automatic skin weights, webbing removal, muscle-zone vertex data, baked ambient occlusion, exported as GLB (`app/src/main/assets/avatar/mannequin.glb`).
+* GPU skinning renderer (OpenGL ES 3.0) for the live trainer; a CPU rasteriser with the same lighting for thumbnails and screenshot tests.
+* The existing validated motions are retargeted onto the skeleton; camera rotation and green working-muscle highlighting are kept.
+* Nothing else in the app changed. Motions are still checked automatically only, with no expert review.
+
 ## 1.0.0-rc2 — 2026-12-12
 New 3D trainer look (based on the founder's reference).
 * Light grey anatomical mannequin with a faceless egg-shaped head, V-shaped torso and muscle-shaped limbs (lofted elliptical cross-sections instead of plain capsules), dark outlines for contrast.

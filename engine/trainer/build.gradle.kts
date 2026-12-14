@@ -24,5 +24,7 @@ tasks.withType<Test>().configureEach {
     systemProperty("motion", System.getProperty("motion") ?: "")
     systemProperty("search", System.getProperty("search") ?: "")
     systemProperty("previews", System.getProperty("previews") ?: "")
+    systemProperty("avatar", System.getProperty("avatar") ?: "")
+    systemProperty("video", System.getProperty("video") ?: "")
     testLogging { showStandardStreams = System.getProperty("motionReport") != null }
 }
