@@ -290,8 +290,10 @@ def skeleton(obj):
     bones["pelvis"] = (pelvis, np.array([0, spine[1], spine_z]), None)
     bones["spine"] = (bones["pelvis"][1], np.array([0, chest[1], chest_z]), "pelvis")
     bones["chest"] = (bones["spine"][1], neck, "spine")
-    bones["neck"] = (neck, np.array([0, (neck[1] + head[1]) / 2, 1.535]), "chest")
-    bones["head"] = (bones["neck"][1], np.array([0, head[1], HEIGHT]), "neck")
+    # neck and head bones stay vertical: the retargeter maps their rest direction onto the
+    # motion's neck->head line, so a tilted rest bone would bend the head in every pose
+    bones["neck"] = (neck, np.array([0, neck[1], 1.535]), "chest")
+    bones["head"] = (bones["neck"][1], np.array([0, neck[1], HEIGHT]), "neck")
     report = {"arms": {}}
     for side, s in (("l", 1), ("r", -1)):
         # shoulder joint: inside the deltoid, ~4.5 cm in from the outer arm surface at shoulder height
@@ -382,10 +384,19 @@ def weights(obj, bones):
     soft = np.exp(-(dist - dist.min(1, keepdims=True)) / 0.02)
     w[empty] = soft[empty]
     # arm / leg weights must not leak onto far-away torso skin (arms hang close to the body)
-    for i, n in enumerate(BONE_ORDER):
-        far = dist[:, i] > 0.16
-        w[far, i] = 0.0
-    w[w.sum(1) < 1e-6] = soft[w.sum(1) < 1e-6]
+    allow = dist <= 0.16
+    # image-to-3D meshes often fuse the hanging arm to the waist: an arm bone may only move skin
+    # that is nearer to that arm than to the trunk or legs, so a swinging arm never drags the hip
+    body = [BONE_ORDER.index(n) for n in BONE_ORDER if not n.startswith(("upperarm", "forearm", "hand"))]
+    body_d = dist[:, body].min(1)
+    for side in ("l", "r"):
+        for b in ("upperarm", "forearm", "hand"):
+            i = BONE_ORDER.index(f"{b}_{side}")
+            allow[dist[:, i] > body_d + (0.01 if b == "upperarm" else 0.0), i] = False
+    w = w * allow
+    gone = w.sum(1) < 1e-6
+    softm = np.where(allow, soft, 0.0) + 1e-9 * allow
+    w[gone] = softm[gone]
     # keep the 4 strongest influences
     idx = np.argsort(-w, 1)[:, :4]
     top = np.take_along_axis(w, idx, 1)
@@ -603,6 +614,18 @@ def write_glb(path, pos, nrm, col, joints, wts, idx, bones):
     log("wrote", path, total, "bytes")
 
 
+def drop_webbing(tris, v, joints, wts):
+    """Image-to-3D meshes often stretch a thin membrane between a hanging arm and the hip.
+    In rest pose it is invisible; once the arm moves it becomes a flat sheet. Remove every
+    triangle below the armpit that joins arm-driven skin to trunk/leg-driven skin."""
+    dom = np.array([BONE_ORDER[j] for j in joints[np.arange(len(joints)), wts.argmax(1)]])
+    arm = np.char.startswith(dom, "forearm") | np.char.startswith(dom, "hand") | (np.char.startswith(dom, "upperarm") & (v[:, 2] < 1.2))
+    body = np.isin(dom, ["pelvis", "spine", "thigh_l", "thigh_r", "shin_l", "shin_r"])
+    bad = arm[tris].any(1) & body[tris].any(1)
+    log("webbing triangles removed", int(bad.sum()))
+    return tris[~bad]
+
+
 def main():
     a = args()
     obj = import_mesh(a.input, a.group)
@@ -627,6 +650,7 @@ def main():
     ao = bake_ao(obj, a.ao_samples)
     tris = np.empty(len(me.polygons) * 3, dtype=np.int64)
     me.polygons.foreach_get("vertices", tris)
+    tris = drop_webbing(tris.reshape(-1, 3), v, joints, wts).reshape(-1)
     col = np.stack([(mid + 1) / 64.0, np.where(mid >= 0, stren, 0), ao, np.ones(len(v))], 1)
     counts = {MUSCLES[k]: int((mid == k).sum()) for k in range(len(MUSCLES))}
     log("muscle vertices", counts)
